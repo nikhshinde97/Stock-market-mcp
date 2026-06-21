@@ -1,0 +1,82 @@
+{
+  "name": "indian-market-mcp",
+  "version": "1.0.0",
+  "description": "Production-ready MCP server for Indian equity market research and daily analysis",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc && node -e \"const{cpSync,mkdirSync}=require('fs');mkdirSync('dist/data',{recursive:true});cpSync('src/data/indian-symbol-universe.json','dist/data/indian-symbol-universe.json')\"",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "lint": "tsc --noEmit",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "axios": "^1.6.0",
+    "axios-retry": "^4.0.0",
+    "cheerio": "^1.1.0",
+    "date-fns": "^3.0.0",
+    "date-fns-tz": "^3.0.0",
+    "dotenv": "^16.3.0",
+    "express": "^4.18.0",
+    "node-cache": "^5.1.2",
+    "technicalindicators": "^3.1.0",
+    "winston": "^3.11.0",
+    "yahoo-finance2": "^3.14.0",
+    "zod": "^3.22.0",
+    "zod-to-json-schema": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.0",
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.10.0",
+    "jest": "^29.7.0",
+    "rimraf": "^5.0.0",
+    "ts-jest": "^29.1.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  },
+  "jest": {
+    "preset": "ts-jest/presets/default-esm",
+    "testEnvironment": "node",
+    "extensionsToTreatAsEsm": [
+      ".ts"
+    ],
+    "moduleNameMapper": {
+      "^(\\.{1,2}/.*)\\.js$": "$1"
+    },
+    "transform": {
+      "^.+\\.tsx?$": [
+        "ts-jest",
+        {
+          "useESM": true,
+          "tsconfig": {
+            "module": "ESNext",
+            "moduleResolution": "bundler"
+          }
+        }
+      ]
+    },
+    "testMatch": [
+      "**/tests/**/*.test.ts"
+    ],
+    "collectCoverageFrom": [
+      "src/**/*.ts"
+    ]
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "indian-stock-market",
+    "nse",
+    "bse",
+    "nifty",
+    "market-research"
+  ],
+  "license": "MIT"
+}
